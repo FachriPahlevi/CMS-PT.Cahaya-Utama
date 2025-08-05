@@ -1,0 +1,93 @@
+{
+  "kind": "collectionType",
+  "collectionName": "articles",
+  "info": {
+    "singularName": "article",
+    "pluralName": "articles",
+    "displayName": "Article",
+    "description": "Artikel SEO dengan standar Yoast untuk PT. Cahaya Utama"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 150
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "required": true
+    },
+    "excerpt": {
+      "type": "text"
+    },
+    "content": {
+      "type": "richtext"
+    },
+    "thumbnail": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "admin_user": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "admin::user"
+    },
+    "edited_at": {
+      "type": "datetime"
+    },
+    "deleted_at": {
+      "type": "boolean",
+      "private": true,
+      "required": true,
+      "default": false
+    },
+
+    "meta_title": {
+      "type": "string",
+      "maxLength": 60
+    },
+    "meta_description": {
+      "type": "text"
+    },
+    "focus_keyword": {
+      "type": "string",
+      "maxLength": 50
+    },
+    "robots_directive": {
+      "type": "enumeration",
+      "enum": [
+        "index, follow",
+        "noindex, follow",
+        "index, nofollow",
+        "noindex, nofollow"
+      ]
+    },
+    "canonical_url": {
+      "type": "string"
+    },
+    "schema_type": {
+      "type": "enumeration",
+      "enum": ["Article", "BlogPosting", "NewsArticle"]
+    },
+    "custom_json_ld": {
+      "type": "json"
+    },
+
+    "category": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::category.category"
+    },
+    "tags": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::tag.tag"
+    }
+  }
+}

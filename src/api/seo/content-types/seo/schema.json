@@ -1,0 +1,33 @@
+{
+  "kind": "collectionType",
+  "collectionName": "seos",
+  "info": {
+    "singularName": "seo",
+    "pluralName": "seos",
+    "displayName": "SEO",
+    "description": "SEO Meta data for articles and pages"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "metaTitle": {
+      "type": "string",
+      "required": true
+    },
+    "metaDescription": {
+      "type": "text"
+    },
+    "metaKeywords": {
+      "type": "string"
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "metaTitle"
+    },
+    "schemaType": {
+      "type": "enumeration",
+      "enum": ["article", "webpage", "product", "organization", "other"]
+    }
+  }
+}
